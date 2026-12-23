@@ -36,7 +36,7 @@ __gshared string libraryPath;
 __gshared string provisioningPath;
 
 enum brandingCode = format!"anisette-v3-server v%s"(provisionVersion);
-enum clientInfo = "<MacBookPro13,2> <macOS;13.1;22C65> <com.apple.AuthKit/1 (com.apple.akd/1.0)>";
+enum clientInfo = "<Mac15,7> <macOS;27.0;26A5378j> <com.apple.AuthKit/1 (com.apple.akd/1.0)>";
 enum dsId = -2;
 
 __gshared ADI v1Adi;
@@ -61,7 +61,7 @@ int main(string[] args) {
 	string certificateChainPath = null;
 	string privateKeyPath = null;
 
-	long timeoutMsecs = 3000;
+	long timeoutMsecs = 15000;
 
 	bool skipServerStartup = false;
 
