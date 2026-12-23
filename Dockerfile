@@ -15,7 +15,10 @@ RUN sed -i 's/\r$//' /opt/entrypoint.sh /opt/proxy.py \
     && chmod 0755 /opt/entrypoint.sh \
     && chmod 0644 /opt/proxy.py
 
-ENV ANISETTE_BACKEND=windows \
+ENV ANISETTE_BACKEND=macos \
+    ANISETTE_MACOS_CLIENT_INFO="<MacBookPro13,3> <Mac OS X;10.12.6;16G29> <com.apple.AuthKit/1 (com.apple.akd/1.0)>" \
+    ANISETTE_MACOS_USER_AGENT="akd/1.0 CFNetwork/811.5.4 Darwin/16.7.0" \
+    ANISETTE_MACOS_V3_ROUTING=17106176 \
     ANISETTE_V3_ONLY=true \
     ANISETTE_TIMEZONE=UTC \
     PROXY_PORT=6969
