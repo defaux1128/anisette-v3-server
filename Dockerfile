@@ -15,7 +15,7 @@ RUN sed -i 's/\r$//' /opt/entrypoint.sh /opt/proxy.py \
     && chmod 0755 /opt/entrypoint.sh \
     && chmod 0644 /opt/proxy.py
 
-ENV ANISETTE_BACKEND=macos \
+ENV ANISETTE_BACKEND=windows \
     ANISETTE_V3_ONLY=true \
     ANISETTE_TIMEZONE=UTC \
     PROXY_PORT=6969
