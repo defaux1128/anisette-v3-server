@@ -1,37 +1,11 @@
-# Base for builder
-FROM debian:stable-20250520-slim AS builder
-# Deps for builder
-RUN apt-get update && apt-get install --no-install-recommends -y ca-certificates ldc git clang dub libz-dev libssl-dev libplist-dev libplist-2.0-4 \
- && apt-get clean \
- && rm -rf /var/lib/apt/lists/*
-
-# Build for builder
-WORKDIR /opt/
-COPY . .
-RUN DC=ldc2 dub build -c "static" --build-mode allAtOnce -b release --compiler=ldc2
-
-# Base for run
-FROM debian:stable-slim
-RUN apt-get update && apt-get install --no-install-recommends -y ca-certificates curl libplist-dev libplist-2.0-4\
- && apt-get clean \
- && rm -rf /var/lib/apt/lists/*
-
-# Copy build artefacts to run
-WORKDIR /opt/
-COPY --from=builder /opt/anisette-v3-server /opt/anisette-v3-server
-
-# Create default provisioning folder
-RUN mkdir -p /opt/anisette-v3/provisioning
-
-# Setup rootless user which works with the volume mount
-RUN useradd -ms /bin/bash Alcoholic \
- && mkdir /home/Alcoholic/.config/anisette-v3/lib/ -p \
- && chown -R Alcoholic /home/Alcoholic/ \
- && chmod -R +wx /home/Alcoholic/ \
- && chown -R Alcoholic /opt/ \
- && chmod -R +wx /opt/
-
-# Run the artefact
-USER Alcoholic
+# Apple has rejected Android-ADI anisette since 2026-10 (-29003 at provisioning,
+# -80045 at login), so the original Dadoum server can no longer sign in to SideStore.
+# Run fdkevin0/anisette-server-rs (GPL-2.0) with the macOS CoreADI backend instead.
+# Same v3 API (/v3/client_info, /v3/get_headers, /v3/provisioning_session).
+# See Dadoum/anisette-v3-server#61, #62, #65. Old Dockerfile: Dockerfile.dadoum-android
+FROM ghcr.io/fdkevin0/anisette-server-rs@sha256:98e537ffa506834c9cad675da4e300659e33ffe964ecd8ce59ba0f74d2edf5c6
+ENV ANISETTE_BACKEND=macos \
+    ANISETTE_V3_ONLY=true \
+    ANISETTE_LISTEN=0.0.0.0:6969 \
+    ANISETTE_TIMEZONE=UTC
 EXPOSE 6969
-ENTRYPOINT [ "/opt/anisette-v3-server" ]
